@@ -11,18 +11,25 @@ const fileSystemRepository = new LogRRepositoryImplementation(
 export class Server{
     public static start(){
         console.log("server starter...");
-        CronService.createJob(
-            '*/5 * * * * *',
-            () => {
-                const url = "https://google.com";
-                new CheckService(
-                    fileSystemRepository,
-                    () => console.log(`${url} is ok`), 
-                    (error) => console.log(error),
-                ).execute(url);
+
+        // EMAIL
+        
+
+
+
+
+        // CronService.createJob(
+        //    '*/5 * * * * *',
+        //    () => {
+        //        const url = "https://google.com";
+        //        new CheckService(
+        //            fileSystemRepository,
+        //            () => console.log(`${url} is ok`), 
+        //            (error) => console.log(error),
+        //        ).execute(url);
                 // new CheckService().execute("http://localhost:3000");
-            }
-        );        
+        //    }
+        //);      
         
         // CronService.createJob(
         //     '*/2 * * * * *',
