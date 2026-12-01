@@ -5,22 +5,31 @@ export enum LogSeverityLevel{
     high = "high"
 }
 
+export interface LogEntityOptions{
+    level: LogSeverityLevel; // ENUM
+    message: string;
+    createdAt?: Date;
+    origin: string;
+}
+
 
 export class LogEntity{
     public level: LogSeverityLevel; // ENUM
-    public messsage: string;
+    public message: string;
     public createdAt: Date;
+    public origin: string;
 
-    constructor( message: string, level: LogSeverityLevel ){
-        this.messsage = message;
+    constructor( options: LogEntityOptions ){
+        const { message, level, origin, createdAt = new Date(),} = options;
+        this.message = message;
         this.level = level;
-        this.createdAt = new Date();
+        this.createdAt = createdAt;
+        this.origin = origin
     }
 
     static fromJson = (json: string): LogEntity => {
-        const {message, level, createdAt } = JSON.parse(json);
-        const log = new LogEntity(message,level);
-        log.createdAt = new Date(createdAt);
+        const {message, level, createdAt, origin } = JSON.parse(json);
+        const log = new LogEntity({message: message , level: level, origin: origin, createdAt: createdAt});
         return log;
     }
 }
