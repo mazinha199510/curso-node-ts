@@ -24,6 +24,7 @@ export class SendEmailLogs implements SendLogEmailUseCase{
                 level: LogSeverityLevel.high,
                 origin: "send-email-logs.ts"
             });
+            this.logRepository.saveLog(log);
 
             return true;
         } catch(error){
@@ -32,6 +33,7 @@ export class SendEmailLogs implements SendLogEmailUseCase{
                 level: LogSeverityLevel.high,
                 origin: "send-email-logs.ts"
             });
+            this.logRepository.saveLog(log);
             return false;
 
         }
