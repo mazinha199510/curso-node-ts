@@ -7,7 +7,7 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "dev": "tsx watch --clear src/app.ts",
+    "dev": "tsx watch src/app.ts",
     "build": "rimraf ./dist && tsc",
     "start": "npm run build && node dist/app.js"
   },
@@ -22,6 +22,7 @@
     "cron": "^4.4.2",
     "dotenv": "^18.0.10",
     "env-var": "^7.5.0",
+    "mongoose": "^9.13.1",
     "nodemailer": "^10.6.2"
   }
 }
