@@ -1,16 +1,21 @@
+import { LogSeverityLevel } from "../domain/entities/log.entity";
+import { CheckService } from "../domain/use-cases/checks/check-service";
 import { SendEmailLogs } from "../domain/use-cases/email/send-email-logs";
 import { FileSystemDataSource } from "../infrastructure/datasources/file-system.datasource";
+import { MongoLogDataSource } from "../infrastructure/datasources/mongo-log.datasource";
 import { LogRRepositoryImplementation } from "../infrastructure/repositories/log.repository.implementation";
+import { CronService } from "./cron/cron-service";
 import { EmailService } from "./email/email.service";
 
-const fileSystemRepository = new LogRRepositoryImplementation(
-    new FileSystemDataSource()
+const logRepository = new LogRRepositoryImplementation(
+    // new FileSystemDataSource()
+    new MongoLogDataSource()
 );
 const emailServer = new EmailService();
 
 
 export class Server{
-    public static start(){
+    public static async start(){
         console.log("server starter...");
 
         // EMAIL
@@ -35,21 +40,22 @@ export class Server{
         //     ["reyesmazariego9@gmail.com", "alexandermazariego9@gmail.com"]
         // );
 
-
+        const logs = await logRepository.getLogs(LogSeverityLevel.low);
+        console.log(logs);
 
 
         // CronService.createJob(
         //    '*/5 * * * * *',
         //    () => {
-        //        const url = "https://google.com";
+        //        const url = "https://gooazsdasdgle.com";
         //        new CheckService(
-        //            fileSystemRepository,
+        //            logRepository,
         //            () => console.log(`${url} is ok`), 
         //            (error) => console.log(error),
         //        ).execute(url);
-                // new CheckService().execute("http://localhost:3000");
+        //         // new CheckService().execute("http://localhost:3000");
         //    }
-        //);      
+        // );      
         
         // CronService.createJob(
         //     '*/2 * * * * *',
