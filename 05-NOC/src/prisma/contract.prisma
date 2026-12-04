@@ -1,0 +1,16 @@
+// use prisma-8
+// Contract inferred from the live database schema. Edit as needed, then run `prisma contract emit`.
+
+enum SeverityLevel{
+    LOW
+    MEDIUM
+    HIGH
+}
+
+model LogModel{
+    id Int @id @default(autoincrement())
+    message String 
+    origin String
+    level SeverityLevel
+    createdAt DateTime @default(now())
+}

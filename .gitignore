@@ -6,3 +6,4 @@ logs/
 mongo/
 custom-outputs/
 docs/
+postgres/
