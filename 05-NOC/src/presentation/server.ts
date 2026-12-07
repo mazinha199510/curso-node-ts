@@ -1,5 +1,6 @@
 import { LogSeverityLevel } from "../domain/entities/log.entity";
 import { CheckService } from "../domain/use-cases/checks/check-service";
+import { CheckServiceMultiple } from "../domain/use-cases/checks/check-service-multiple";
 import { SendEmailLogs } from "../domain/use-cases/email/send-email-logs";
 import { FileSystemDataSource } from "../infrastructure/datasources/file-system.datasource";
 import { MongoLogDataSource } from "../infrastructure/datasources/mongo-log.datasource";
@@ -8,11 +9,20 @@ import { LogRRepositoryImplementation } from "../infrastructure/repositories/log
 import { CronService } from "./cron/cron-service";
 import { EmailService } from "./email/email.service";
 
-const logRepository = new LogRRepositoryImplementation(
-    // new FileSystemDataSource()
+const fslogRepository = new LogRRepositoryImplementation(
+    new FileSystemDataSource()
     // new MongoLogDataSource()
+    // new PostgresLogDataSource()
+);
+
+const mongologRepository = new LogRRepositoryImplementation(
+    new MongoLogDataSource()
+);
+
+const postgresLogRepository = new LogRRepositoryImplementation(
     new PostgresLogDataSource()
 );
+
 const emailServer = new EmailService();
 
 
@@ -46,18 +56,18 @@ export class Server{
         // console.log(logs);
 
 
-        CronService.createJob(
-           '*/5 * * * * *',
-           () => {
-               const url = "https://gooaasdxasdgle.com";
-               new CheckService(
-                   logRepository,
-                   () => console.log(`${url} is ok`), 
-                   (error) => console.log(error),
-               ).execute(url);
-                // new CheckService().execute("http://localhost:3000");
-           }
-        );      
+        // CronService.createJob(
+        //   '*/5 * * * * *',
+        //   () => {
+        //       const url = "https://google.com";
+        //       new CheckServiceMultiple(
+        //           [fslogRepository, mongologRepository, postgresLogRepository],
+        //           () => console.log(`${url} is ok`), 
+        //           (error) => console.log(error),
+        //       ).execute(url);
+        //        // new CheckService().execute("http://localhost:3000");
+        //   }
+        //);      
         
         // CronService.createJob(
         //     '*/2 * * * * *',

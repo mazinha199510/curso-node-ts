@@ -9,18 +9,18 @@ import { db } from "./prisma/db";
 })();
 
 async function main(){
-    await MongoDatabase.connect({
-        mongoUrl: envs.MONGO_URL,
-        dbName: envs.MONGO_DB_NAME
-    });
+    //await MongoDatabase.connect({
+    //    mongoUrl: envs.MONGO_URL,
+    //    dbName: envs.MONGO_DB_NAME
+    //});
 
-    // const newLog = await db.orm.public.LogModel.create({
-    //     level: "HIGH",
-    //     message: "Test Message",
-    //     origin: "App.ts"
-    // });
+    //const newLog = await db.orm.public.LogModel.create({
+    //    level: "HIGH",
+    //    message: "Test Message",
+    //    origin: "App.ts"
+    //});
 
-    // console.log(newLog);
+    //console.log(newLog);
 
     // const logs = await db.orm.public.LogModel.
     //                     select("id", "message", "level").
