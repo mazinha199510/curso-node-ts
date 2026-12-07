@@ -3,13 +3,15 @@ import { CheckService } from "../domain/use-cases/checks/check-service";
 import { SendEmailLogs } from "../domain/use-cases/email/send-email-logs";
 import { FileSystemDataSource } from "../infrastructure/datasources/file-system.datasource";
 import { MongoLogDataSource } from "../infrastructure/datasources/mongo-log.datasource";
+import { PostgresLogDataSource } from "../infrastructure/datasources/postgres-log.datsource";
 import { LogRRepositoryImplementation } from "../infrastructure/repositories/log.repository.implementation";
 import { CronService } from "./cron/cron-service";
 import { EmailService } from "./email/email.service";
 
 const logRepository = new LogRRepositoryImplementation(
     // new FileSystemDataSource()
-    new MongoLogDataSource()
+    // new MongoLogDataSource()
+    new PostgresLogDataSource()
 );
 const emailServer = new EmailService();
 
@@ -40,22 +42,22 @@ export class Server{
         //     ["reyesmazariego9@gmail.com", "alexandermazariego9@gmail.com"]
         // );
 
-        const logs = await logRepository.getLogs(LogSeverityLevel.low);
-        console.log(logs);
+        // const logs = await logRepository.getLogs(LogSeverityLevel.low);
+        // console.log(logs);
 
 
-        // CronService.createJob(
-        //    '*/5 * * * * *',
-        //    () => {
-        //        const url = "https://gooazsdasdgle.com";
-        //        new CheckService(
-        //            logRepository,
-        //            () => console.log(`${url} is ok`), 
-        //            (error) => console.log(error),
-        //        ).execute(url);
-        //         // new CheckService().execute("http://localhost:3000");
-        //    }
-        // );      
+        CronService.createJob(
+           '*/5 * * * * *',
+           () => {
+               const url = "https://gooaasdxasdgle.com";
+               new CheckService(
+                   logRepository,
+                   () => console.log(`${url} is ok`), 
+                   (error) => console.log(error),
+               ).execute(url);
+                // new CheckService().execute("http://localhost:3000");
+           }
+        );      
         
         // CronService.createJob(
         //     '*/2 * * * * *',
