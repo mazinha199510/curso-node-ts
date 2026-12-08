@@ -67,7 +67,7 @@ export class Server{
         //       ).execute(url);
         //        // new CheckService().execute("http://localhost:3000");
         //   }
-        //);      
+        // );      
         
         // CronService.createJob(
         //     '*/2 * * * * *',
