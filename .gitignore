@@ -7,3 +7,5 @@ mongo/
 custom-outputs/
 docs/
 postgres/
+mongo-test/
+postgres-test/
