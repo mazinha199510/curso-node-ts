@@ -51,5 +51,6 @@
     "skipLibCheck": true,
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
+    "esModuleInterop": true,
   }
 }
