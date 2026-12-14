@@ -1,14 +1,14 @@
 import nodemailer from "nodemailer";
 import { envs } from "../../config/plugins/envs.plugin";
 
-interface sendMailOptions{
+export interface sendMailOptions{
     to: string | string[];
     subject: string;
     htmlBody: string;
     attachements: Attachement[];
 }
 
-interface Attachement{
+export interface Attachement{
     filename: string;
     path: string;
 }
