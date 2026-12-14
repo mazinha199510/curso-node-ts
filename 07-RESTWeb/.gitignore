@@ -1,0 +1,15 @@
+node_modules/
+dist/
+outputs/
+logs/
+.env
+mongo/
+custom-outputs/
+docs/
+postgres/
+mongo-test/
+postgres-test/
+Documentacion/
+keys/
+
+coverage/
