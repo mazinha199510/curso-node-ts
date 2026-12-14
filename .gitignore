@@ -10,5 +10,6 @@ postgres/
 mongo-test/
 postgres-test/
 Documentacion/
+keys/
 
 coverage/
