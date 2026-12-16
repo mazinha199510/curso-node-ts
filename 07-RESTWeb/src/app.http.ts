@@ -1,4 +1,4 @@
-import http2 from "http";
+import http2 from "http2";
 import fs from "fs";
 import { Certificate } from "crypto";
 
