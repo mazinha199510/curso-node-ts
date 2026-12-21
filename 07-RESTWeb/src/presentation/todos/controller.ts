@@ -1,4 +1,6 @@
 import { Request, Response } from "express";
+import { prisma } from "../../data/postgres";
+import { CreateTodoDto, UpdateTodoDto } from "../../domain/dtos";
 
 interface Todo {
     id: number;
@@ -7,81 +9,74 @@ interface Todo {
 }
 
 
-const todos : Todo[] = [
-    { id: 1, text: "Buy milk", createdAt: new Date() },
-    { id: 2, text: "Buy bread", createdAt: new Date() },
-    { id: 3, text: "Buy butter", createdAt: new Date() },
-];
-
-
 export class TodosController {
 
     //* DEPENDENCY INJECTION
     constructor() { }
 
-    public getTodos = (req: Request, res: Response) => {
+    public getTodos = async (req: Request, res: Response) => {
+        const todos = await prisma.orm.public.tdo.select("id", "text", "completedAt").orderBy(t => t.id.asc()).all();
         res.json(todos);
     }
 
-    public getTodoId = (req: Request, res: Response) => {
+    public getTodoId = async (req: Request, res: Response) => {
         const valor = req.params.id;
         const id = Number((Array.isArray(valor) ? valor[0] : valor) ?? "");
         if( isNaN(id) ) return res.status(400).json({ error: "ID argument is not a number"} );
-        const todo = todos.find(todo => todo.id === id);
+        const todo = await prisma.orm.public.tdo.select("id", "text", "completedAt").where({id : id}).first();
         (todo) ?
         res.json(todo)
         : res.status(404).json({ error: "TODO with id " + id + " not found"})
     }
 
-    public createTodo = (req: Request, res: Response) => {
-        const { text } = req.body;
-        if( !text ) res.status(400).json( { error: "Text property is required" } );
-        const newTodo = {
-            id: todos.length + 1,
-            text: text,
-            createdAt: new Date()
-        }
+    public createTodo = async (req: Request, res: Response) => {
+        const [error, createTodoDto] = CreateTodoDto.create(req.body);
+        if(error) res.status(400).json( { error: error } );
 
-        todos.push(newTodo);
+        const todo = await prisma.orm.public.tdo.create({
+            text: createTodoDto!.text
+        });
 
-        res.json(newTodo);
-    }
-
-    public updateTodo = (req: Request, res: Response) => {
-        const valor = req.params.id;
-        
-        const id = Number((Array.isArray(valor) ? valor[0] : valor) ?? "");
-        if( isNaN(id) ) return res.status(400).json({ error: "ID argument is not a number"} );
-        
-        const todo = todos.find(todo => todo.id === id);
-        if( !todo ) return res.status(404).json({ error: "TODO with id " + id + " not found"});
-        
-        const { text, createdAt } = req.body;
-        console.log(req.body);
-        // if( !text ) return res.status(400).json({ error: "Text property is required" });
-
-        todo.text = text || todo.text;
-        ( createdAt === "null" )
-        ? todo.createdAt = null
-        : todo.createdAt = new Date(createdAt || todo.createdAt);
-        //! OJO, referencia
-        
         res.json(todo);
     }
 
-    public deleteTodo = (req: Request, res: Response) => {
+    public updateTodo = async (req: Request, res: Response) => {
         const valor = req.params.id;
+        const id = Number((Array.isArray(valor) ? valor[0] : valor) ?? "");
+        const [error, updatedTodoDto] = UpdateTodoDto.create({
+            ...req.body, id
+        });
+
+        if( error ) return res.status(400).json({error});
+
+        const todo = await prisma.orm.public.tdo.select("id", "text", "completedAt").where({id : id}).first();
+        if( !todo ) return res.status(404).json({ error: "TODO with id " + id + " not found"});
+
+        const actualizo = await prisma.orm.public.tdo.where({ id: id }).updateFirst({
+            text: updatedTodoDto?.values.text,
+            completedAt: updatedTodoDto?.values.createdAt
+        });
+        // //! OJO, referencia
         
+        res.json(actualizo);
+    }
+
+    public deleteTodo = async (req: Request, res: Response) => {
+        const valor = req.params.id;
         const id = Number((Array.isArray(valor) ? valor[0] : valor) ?? "");
         if( isNaN(id) ) return res.status(400).json({ error: "ID argument is not a number"} );
 
-        const dato = todos.find(todo => todo.id === id);
+        const dato = await prisma.orm.public.tdo.first({ id : id });
         if(!dato) return res.status(404).json({ error: `TODO with id ${id} dont exists`});
         const todo = dato;
 
-        todos.splice(todos.indexOf(dato), 1);
+        const elimino = await prisma.orm.public.tdo.where({ id : id}).deleteFirst();
 
-        res.json( todo );
+        ( elimino ) 
+        ? res.json({ elimino })
+        : res.status(400).json({ error: "TODO with id " + id + " not found"});
+
+        res.json({ todo, elimino });
 
     }
 }
