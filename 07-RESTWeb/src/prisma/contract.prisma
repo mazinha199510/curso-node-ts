@@ -1,0 +1,12 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+model tdo {
+  id Int @id @default(autoincrement())
+  text String 
+  completedAt DateTime? @default(now())
+}
