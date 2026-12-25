@@ -1,6 +1,12 @@
 {
-  "include":[
-      "src"
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.test.ts",
+    "**/*.test.ts"
+  ],
+  "include": [
+    "src/**/*"
   ],
   // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
@@ -13,7 +19,9 @@
     "module": "nodenext",
     "target": "esnext",
     "types": [
-      "node"
+      "node",
+      "jest",
+      "express"
     ],
     // For nodejs:
     // "lib": ["esnext"],
